@@ -1,12 +1,3 @@
-
-
-
-&lt;hr/&gt;
-
-
-
-# Introduction #
-
 The list is in no specific order and some may be in progress, already completed, or canceled all together.
 
 
