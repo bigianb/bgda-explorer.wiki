@@ -17,6 +17,50 @@ struct world
 
     int count_x1c;
     int offset_x20;
+
+    WorldElement* pElements;
+    int unk_x28;
+    int unk_x2c;
+
+    int numCols_38;
+    int numRows_38;
+    void* p38Array;
+
+    int unk_3c, unk_40, unk_44, unk48;
+
+    int len_x50;
+    void* p_x50;
+
+    int texMin;   // format is y0*100+x0
+    int texMax;   // format is y1*100+x1
+
+    void* p60;
+
+    // Each entry is 2 integers.
+    //    First one gives the offset into the texture file,
+    //    Second one gives the length.
+    //
+    // Each row is 100 entries long.
+    // The number of rows is given by the values in texMin and texMax.
+    WorldTexTile[100][] pTexArray;
+
+    void* p68;
+    void* p6c;
+}
+```
+
+```C
+struct WorldTexTile
+{
+    int offsetIntoTexFile;
+    int length;
+}
+```
+
+```C
+struct WorldElement
+{
+
 }
 ```
 
