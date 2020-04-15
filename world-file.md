@@ -47,7 +47,7 @@ struct world
     // The number of rows is given by the values in texMin and texMax.
     WorldTexTile[100][] pTexArray;
 
-    void* p68;
+    float float68;
     void* p6c;
 }
 ```
