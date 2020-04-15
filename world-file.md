@@ -13,10 +13,13 @@ struct world
     int numRows;
     int numCols;
 
-    int offset_x18;
+    // Each cell can contain a number of height patches.
+    // The HeightPatchList is a zero terminated array of shorts where each entry is an index
+    // into pHeightPatches.
+    HeightPatchList[numRows*numCols] heightPatchesPerCell;
 
-    int count_x1c;
-    int offset_x20;
+    int numHeightPatches;
+    HeightPatch* pHeightPatches;
 
     WorldElement* pElements;
     int unk_x28;
@@ -60,7 +63,29 @@ struct WorldTexTile
 ```C
 struct WorldElement
 {
-
+    WorldVif* pVifData;
+    int tex2;      
+    int vifLen;    // in 16 byte units
+    BBox bbox;
+    int texId;         // 0x40 * texture number
+    short texCellxy;  // y * 100 + x
+    short posX, posY, posZ;
+    short flags;      // bit 6 means negate y axis
+    short cosAlpha;   // Rot flags if bit 0 of flags is set.
+    short sinAlpha;
 }
 ```
 
+```C
+struct BBox
+{
+    float x0,y0,z0,x1,y1,z1;
+}
+```
+
+```C
+// Height patches.
+struct HeightPatch
+{
+
+}
