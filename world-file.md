@@ -27,7 +27,7 @@ struct world
 
     int numCols_38;
     int numRows_38;
-    void* p38Array;
+    short* p38Array;   // Each entry is interpreted as a byte
 
     int unk_3c, unk_40, unk_44, unk48;
 
