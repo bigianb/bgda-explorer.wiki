@@ -84,8 +84,25 @@ struct BBox
 ```
 
 ```C
-// Height patches.
+// Height patches. Height data with position, rotation and base offset.
 struct HeightPatch
 {
+    short a,b,c,d,e;
+    HeightData* pHeightData;
+    short flags;
+    short x0, y0;
+    short baseHeight;
+    short cosAlpha;
+    short sinAlpha;
+}
 
+struct HeightData
+{
+    int x;
+    int y;
+    int w;
+    int h;
+    short minHeight;
+    short maxHeight;
+    short[w*h] heights;
 }
