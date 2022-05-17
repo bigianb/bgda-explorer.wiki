@@ -71,8 +71,8 @@ struct WorldElement
     short texCellxy;  // y * 100 + x
     short posX, posY, posZ;
     short flags;      // bit 6 means negate y axis
-    short cosAlpha;   // Rot flags if bit 0 of flags is set.
-    short sinAlpha;
+    short cosAlpha;   // Rot flags if bit 0 of flags is set, fixed point, divide by 32767
+    short sinAlpha;   // divide by 32767 to get real sine value
 }
 ```
 
